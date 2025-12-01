@@ -9,6 +9,15 @@ $markdown = $data["markdown"];
 
 $parsedown = new Parsedown();
 
-$html = $parsedown->text(($markdown));
+$body = $parsedown->text(($markdown));
 header("Content-Type: text/html; charset=UTF-8");
-echo $html;
+echo "<!DOCTYPE html>
+<html>
+<head>
+<meta charset='UTF-8'>
+<title>Preview</title>
+</head>
+<body>
+$body
+</body>
+</html>";
