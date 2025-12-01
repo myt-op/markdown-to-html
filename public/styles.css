@@ -1,0 +1,13 @@
+#container{
+    display: flex;
+}
+
+#editor-container{
+    width: 50%;
+    height: 100vh;
+}
+
+#preview{
+    width: 50%;
+    height: 100vh;
+}

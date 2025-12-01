@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>mdtohtml</title>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+
+    <body>
+        <div id="container">
+            <div id="editor-container">
+                
+                
+            </div>
+            <div id="preview">
+                
+            </div>
+
+            <hr>
+            <form id="convert-form">
+                <label>
+                    <input type="radio" name="mode" value="preview" checked>
+                    プレビューで表示
+                </label>
+                <label>
+                    <input type="radio" name="mode" value="download">
+                    HTMLをダウンロード
+                </label>
+
+                <button type="submit">変換する</button>
+            </form>
+
+
+        </div>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.20.0/min/vs/loader.min.js"></script>
+        <script>
+            require.config({ 
+                paths: {
+                    'vs': 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.20.0/min/vs',
+                    'marked': 'https://cdn.jsdelivr.net/npm/marked/marked.min'
+                }
+            
+            });
+            require(['vs/editor/editor.main', "marked"], function(_, marked) {
+                const editor = monaco.editor.create(document.getElementById('editor-container'), {
+                    value: '',
+                    language: 'markdown'
+                });
+
+                editorEvents(editor, marked);
+
+
+                
+
+               
+            });
+
+
+        </script>
+        <script src="script.js"></script>
+        
+        
+    </body>
+</html>
